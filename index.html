@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RankMind — Keyword Research con Inteligencia Artificial</title>
+<meta name="description" content="Descubre las mejores keywords para tu negocio con inteligencia artificial. Análisis de intención, dificultad, volumen y estrategia SEO en segundos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #0f0e17;
+  --paper: #fffcf5;
+  --cream: #f5f0e8;
+  --gold: #c9a84c;
+  --gold2: #e8c96a;
+  --sage: #4a7c6f;
+  --rust: #c4541a;
+  --muted: #7a7060;
+  --border: #e0d8c8;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Outfit', sans-serif;
+  font-weight: 400;
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.2rem 4rem;
+  background: rgba(255,252,245,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-weight: 900;
+  font-size: 1.4rem;
+  color: var(--ink);
+  letter-spacing: -0.5px;
+}
+
+.nav-logo span { color: var(--gold); }
+
+.nav-links { display: flex; gap: 2.5rem; }
+.nav-links a {
+  font-size: 0.82rem; font-weight: 500; color: var(--muted);
+  text-decoration: none; letter-spacing: 0.5px; text-transform: uppercase;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--ink); }
+
+.nav-cta {
+  background: var(--ink); color: var(--paper);
+  border: none; border-radius: 6px;
+  padding: 0.6rem 1.4rem;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.8rem; font-weight: 600;
+  cursor: pointer; letter-spacing: 0.5px;
+  text-transform: uppercase; transition: background 0.2s;
+}
+.nav-cta:hover { background: var(--gold); color: var(--ink); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: grid; place-items: center;
+  padding: 8rem 4rem 4rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 80% 20%, rgba(201,168,76,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 10% 80%, rgba(74,124,111,0.08) 0%, transparent 50%);
+}
+
+.hero-grid {
+  position: absolute; inset: 0; opacity: 0.04;
+  background-image: linear-gradient(var(--ink) 1px, transparent 1px), linear-gradient(90deg, var(--ink) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.hero-inner {
+  max-width: 900px; text-align: center; position: relative;
+  animation: fadeUp 0.9s ease both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  font-size: 0.72rem; font-weight: 600; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--gold);
+  background: rgba(201,168,76,0.1);
+  border: 1px solid rgba(201,168,76,0.3);
+  padding: 0.4rem 1rem; border-radius: 20px;
+  margin-bottom: 2rem;
+}
+
+.hero-eyebrow::before { content: '◆'; font-size: 0.5rem; }
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -2px;
+  margin-bottom: 1.5rem;
+}
+
+h1 em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.hero-sub {
+  font-size: 1.15rem; font-weight: 300; color: var(--muted);
+  max-width: 580px; margin: 0 auto 3rem;
+  line-height: 1.7;
+}
+
+.hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+.btn-primary {
+  background: var(--ink); color: var(--paper);
+  border: none; border-radius: 8px;
+  padding: 1rem 2.5rem;
+  font-family: 'Outfit', sans-serif; font-size: 0.9rem; font-weight: 600;
+  cursor: pointer; letter-spacing: 0.5px;
+  transition: all 0.2s; text-decoration: none; display: inline-block;
+}
+.btn-primary:hover { background: var(--gold); color: var(--ink); transform: translateY(-2px); }
+
+.btn-secondary {
+  background: transparent; color: var(--ink);
+  border: 1.5px solid var(--border); border-radius: 8px;
+  padding: 1rem 2.5rem;
+  font-family: 'Outfit', sans-serif; font-size: 0.9rem; font-weight: 500;
+  cursor: pointer; transition: all 0.2s; text-decoration: none; display: inline-block;
+}
+.btn-secondary:hover { border-color: var(--ink); transform: translateY(-2px); }
+
+.hero-stats {
+  display: flex; gap: 3rem; justify-content: center;
+  margin-top: 4rem; padding-top: 3rem;
+  border-top: 1px solid var(--border);
+  animation: fadeUp 0.9s 0.3s ease both;
+}
+
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem; font-weight: 900; color: var(--ink);
+}
+.stat-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-top: 0.2rem; }
+
+/* ── FEATURES ── */
+.features {
+  padding: 7rem 4rem;
+  background: var(--cream);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.section-label {
+  font-size: 0.7rem; font-weight: 600; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--gold);
+  margin-bottom: 1rem;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 900; letter-spacing: -1px;
+  margin-bottom: 1rem;
+}
+
+.features-header { max-width: 500px; margin-bottom: 4rem; }
+.features-header p { color: var(--muted); line-height: 1.7; }
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  max-width: 1100px; margin: 0 auto;
+}
+
+.feature-card {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.feature-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(15,14,23,0.08); }
+
+.feature-icon {
+  width: 48px; height: 48px;
+  border-radius: 12px;
+  background: var(--cream);
+  border: 1px solid var(--border);
+  display: grid; place-items: center;
+  font-size: 1.3rem;
+  margin-bottom: 1.2rem;
+}
+
+.feature-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem; font-weight: 700;
+  margin-bottom: 0.6rem;
+}
+
+.feature-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+/* ── TOOL SECTION ── */
+.tool-section {
+  padding: 7rem 4rem;
+  max-width: 1200px; margin: 0 auto;
+}
+
+.tool-header { text-align: center; margin-bottom: 3rem; }
+.tool-header p { color: var(--muted); margin-top: 0.8rem; }
+
+/* Search */
+.search-wrap {
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 2.5rem;
+  margin-bottom: 2rem;
+}
+
+.search-row { display: flex; gap: 1rem; margin-bottom: 1.2rem; }
+
+.search-input {
+  flex: 1;
+  background: var(--paper);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem 1.4rem;
+  font-family: 'Outfit', sans-serif;
+  font-size: 1rem; color: var(--ink);
+  outline: none; transition: border-color 0.2s;
+}
+.search-input:focus { border-color: var(--gold); }
+.search-input::placeholder { color: var(--muted); }
+
+.search-btn {
+  background: var(--ink); color: var(--paper);
+  border: none; border-radius: 10px;
+  padding: 1rem 2.2rem;
+  font-family: 'Outfit', sans-serif; font-size: 0.9rem; font-weight: 600;
+  cursor: pointer; white-space: nowrap; transition: all 0.2s;
+}
+.search-btn:hover { background: var(--gold); color: var(--ink); }
+.search-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.filters { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+.filter-select {
+  background: var(--paper); border: 1px solid var(--border);
+  border-radius: 8px; padding: 0.5rem 1rem;
+  font-family: 'Outfit', sans-serif; font-size: 0.8rem; color: var(--ink);
+  outline: none; cursor: pointer;
+}
+
+.suggestions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.2rem; }
+.suggestion {
+  padding: 0.35rem 0.9rem; border-radius: 20px;
+  font-size: 0.75rem; border: 1px solid var(--border);
+  color: var(--muted); cursor: pointer; transition: all 0.15s;
+  background: var(--paper);
+}
+.suggestion:hover { border-color: var(--gold); color: var(--gold); }
+
+/* Results */
+#resultsArea { margin-top: 1.5rem; }
+
+.results-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.col-full { grid-column: 1 / -1; }
+
+.card {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 16px; padding: 1.8rem;
+  position: relative; overflow: hidden;
+  transition: box-shadow 0.2s;
+}
+.card:hover { box-shadow: 0 8px 30px rgba(15,14,23,0.06); }
+
+.card-accent {
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--gold2));
+  opacity: 0; transition: opacity 0.3s;
+}
+.card:hover .card-accent { opacity: 1; }
+
+.card-label {
+  font-size: 0.65rem; font-weight: 600; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 1rem;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.card-label::before {
+  content: ''; width: 16px; height: 1px; background: var(--border);
+}
+
+.metric-large {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem; font-weight: 900; color: var(--ink); line-height: 1;
+}
+.metric-small { font-size: 0.72rem; color: var(--muted); margin-top: 0.3rem; }
+
+.bar-bg { height: 5px; background: var(--cream); border-radius: 3px; margin-top: 0.4rem; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 3px; transition: width 1.2s cubic-bezier(.16,1,.3,1); }
+
+.pill {
+  display: inline-block;
+  font-size: 0.62rem; font-weight: 600;
+  padding: 0.2rem 0.55rem; border-radius: 4px;
+  letter-spacing: 0.5px; text-transform: uppercase;
+}
+.pill-low { background: rgba(74,124,111,0.12); color: var(--sage); }
+.pill-med { background: rgba(201,168,76,0.15); color: #9a7a28; }
+.pill-high { background: rgba(196,84,26,0.12); color: var(--rust); }
+.pill-info { background: rgba(74,124,111,0.12); color: var(--sage); }
+.pill-trans { background: rgba(201,168,76,0.15); color: #9a7a28; }
+.pill-com { background: rgba(196,84,26,0.12); color: var(--rust); }
+.pill-nav { background: rgba(100,100,180,0.12); color: #5050a0; }
+
+.kw-list { display: flex; flex-direction: column; gap: 0.4rem; }
+.kw-row {
+  display: flex; align-items: center; gap: 0.8rem;
+  padding: 0.6rem 0.8rem; border-radius: 8px;
+  transition: background 0.15s; cursor: pointer;
+}
+.kw-row:hover { background: var(--cream); }
+.kw-name { flex: 1; font-size: 0.83rem; }
+.kw-vol { font-size: 0.65rem; color: var(--muted); }
+
+.q-list { display: flex; flex-direction: column; gap: 0.5rem; }
+.q-row {
+  display: flex; gap: 0.8rem; align-items: flex-start;
+  padding: 0.6rem 0; border-bottom: 1px solid var(--border);
+  font-size: 0.83rem; color: var(--ink); line-height: 1.4;
+}
+.q-mark { color: var(--gold); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+
+.idea-row {
+  padding: 0.7rem 0; border-bottom: 1px solid var(--border);
+  font-size: 0.83rem; line-height: 1.5; color: var(--ink);
+  display: flex; gap: 0.8rem;
+}
+.idea-num { color: var(--gold); font-weight: 700; flex-shrink: 0; font-family: 'Playfair Display', serif; }
+
+.prose { font-size: 0.85rem; line-height: 1.7; color: var(--muted); }
+
+.tag-cloud { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.8rem; }
+.tag {
+  padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.75rem;
+  background: var(--cream); border: 1px solid var(--border); color: var(--muted);
+}
+
+.tabs { display: flex; gap: 0.3rem; margin-bottom: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.6rem; }
+.tab {
+  padding: 0.35rem 0.9rem; font-size: 0.72rem; border-radius: 6px;
+  cursor: pointer; color: var(--muted); border: none; background: none;
+  font-family: 'Outfit', sans-serif; font-weight: 500; transition: all 0.15s;
+}
+.tab.active { background: var(--ink); color: var(--paper); }
+
+.divider { border: none; border-top: 1px solid var(--border); margin: 1rem 0; }
+
+/* Skeleton */
+.skel { background: linear-gradient(90deg, var(--cream) 25%, #ede8de 50%, var(--cream) 75%); background-size: 200% 100%; animation: shimmer 1.4s infinite; border-radius: 6px; }
+@keyframes shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+
+/* Spinner */
+.spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid rgba(255,252,245,0.3); border-top-color: var(--paper); border-radius: 50%; animation: spin 0.7s linear infinite; vertical-align: middle; margin-right: 0.4rem; }
+@keyframes spin { to{transform:rotate(360deg)} }
+
+/* Empty */
+.empty { text-align: center; padding: 4rem 2rem; }
+.empty-icon { font-size: 3rem; opacity: 0.2; margin-bottom: 1rem; }
+.empty-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--muted); margin-bottom: 0.5rem; }
+
+/* ── HOW IT WORKS ── */
+.how {
+  padding: 7rem 4rem;
+  background: var(--ink); color: var(--paper);
+  text-align: center;
+}
+.how .section-title { color: var(--paper); margin-bottom: 0.5rem; }
+.how > p { color: rgba(255,252,245,0.5); margin-bottom: 4rem; }
+
+.steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 3rem; max-width: 900px; margin: 0 auto; }
+.step-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 4rem; font-weight: 900; color: var(--gold);
+  opacity: 0.4; line-height: 1; margin-bottom: 0.5rem;
+}
+.step h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; margin-bottom: 0.5rem; }
+.step p { font-size: 0.83rem; color: rgba(255,252,245,0.5); line-height: 1.6; }
+
+/* ── FOOTER ── */
+footer {
+  padding: 3rem 4rem;
+  border-top: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.footer-logo { font-family: 'Playfair Display', serif; font-weight: 900; font-size: 1.1rem; }
+.footer-logo span { color: var(--gold); }
+footer p { font-size: 0.75rem; color: var(--muted); }
+
+/* Responsive */
+@media (max-width: 768px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { display: none; }
+  .hero { padding: 7rem 1.5rem 3rem; }
+  .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+  .features { padding: 4rem 1.5rem; }
+  .features-grid { grid-template-columns: 1fr; }
+  .tool-section { padding: 4rem 1.5rem; }
+  .results-grid { grid-template-columns: 1fr; }
+  .how { padding: 4rem 1.5rem; }
+  .steps { grid-template-columns: 1fr; gap: 2rem; }
+  footer { padding: 2rem 1.5rem; flex-direction: column; gap: 1rem; text-align: center; }
+  .search-row { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Rank<span>Mind</span></div>
+  <div class="nav-links">
+    <a href="#features">Funciones</a>
+    <a href="#tool">Herramienta</a>
+    <a href="#how">Cómo funciona</a>
+  </div>
+  <button class="nav-cta" onclick="document.getElementById('tool').scrollIntoView({behavior:'smooth'})">Probar gratis</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">SEO Inteligente · Impulsado por IA</div>
+    <h1>Encuentra las keywords que <em>realmente</em> importan</h1>
+    <p class="hero-sub">Análisis de intención de búsqueda, dificultad de posicionamiento e ideas de contenido generadas por inteligencia artificial en segundos.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="document.getElementById('tool').scrollIntoView({behavior:'smooth'})">Comenzar análisis →</button>
+      <a href="#features" class="btn-secondary">Ver funciones</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">15+</div><div class="stat-label">Keywords por análisis</div></div>
+      <div><div class="stat-num">4</div><div class="stat-label">Tipos de intención</div></div>
+      <div><div class="stat-num">IA</div><div class="stat-label">Análisis semántico</div></div>
+      <div><div class="stat-num">∞</div><div class="stat-label">Búsquedas posibles</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div style="max-width:1100px;margin:0 auto">
+    <div class="features-header">
+      <div class="section-label">Funcionalidades</div>
+      <div class="section-title">Todo lo que necesitás para posicionar</div>
+      <p>Una herramienta completa de SEO que combina análisis semántico, intención de búsqueda y estrategia de contenido.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🎯</div>
+        <h3>Análisis de intención</h3>
+        <p>Identifica si cada keyword es informacional, transaccional, comercial o navegacional para crear el contenido exacto que busca tu audiencia.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3>Dificultad y potencial</h3>
+        <p>Score de dificultad de posicionamiento y potencial de tráfico estimado para cada keyword, priorizando las oportunidades más rentables.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🧠</div>
+        <h3>Análisis semántico LSI</h3>
+        <p>Términos relacionados semánticamente que Google espera encontrar en tu contenido para considerarlo relevante y autorizado.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">❓</div>
+        <h3>Preguntas de usuarios</h3>
+        <p>Las preguntas reales que hace tu audiencia sobre el tema, perfectas para secciones FAQ y contenido que responde búsquedas conversacionales.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">✍️</div>
+        <h3>Ideas de contenido</h3>
+        <p>Propuestas concretas de artículos, guías y formatos de contenido optimizados para posicionar la keyword principal y sus variaciones.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🏆</div>
+        <h3>Análisis SERP</h3>
+        <p>Descripción del panorama competitivo en los resultados de búsqueda y estrategia recomendada para diferenciarte y rankear.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOL -->
+<section class="tool-section" id="tool">
+  <div class="tool-header">
+    <div class="section-label">Herramienta</div>
+    <div class="section-title">Analizá tu keyword ahora</div>
+    <p>Ingresá una keyword semilla y obtené un análisis SEO completo en segundos</p>
+  </div>
+
+  <div class="search-wrap">
+    <div class="search-row">
+      <input type="text" id="kwInput" class="search-input" placeholder="Ej: marketing digital, zapatos sostenibles, recetas veganas..." />
+      <button class="search-btn" id="searchBtn" onclick="runResearch()">Analizar</button>
+    </div>
+    <div class="filters">
+      <select class="filter-select" id="langSelect">
+        <option value="es">🌐 Español</option>
+        <option value="en">🌐 English</option>
+        <option value="pt">🌐 Português</option>
+      </select>
+      <select class="filter-select" id="regionSelect">
+        <option value="global">🌍 Global</option>
+        <option value="es">España</option>
+        <option value="mx">México</option>
+        <option value="ar">Argentina</option>
+        <option value="co">Colombia</option>
+        <option value="cl">Chile</option>
+        <option value="us">Estados Unidos</option>
+      </select>
+    </div>
+    <div class="suggestions">
+      <span style="font-size:0.72rem;color:var(--muted);align-self:center">Probar con:</span>
+      <span class="suggestion" onclick="quickSearch('marketing digital')">marketing digital</span>
+      <span class="suggestion" onclick="quickSearch('ecommerce')">ecommerce</span>
+      <span class="suggestion" onclick="quickSearch('ropa sostenible')">ropa sostenible</span>
+      <span class="suggestion" onclick="quickSearch('cursos online')">cursos online</span>
+      <span class="suggestion" onclick="quickSearch('recetas veganas')">recetas veganas</span>
+      <span class="suggestion" onclick="quickSearch('emprendimiento digital')">emprendimiento digital</span>
+    </div>
+  </div>
+
+  <div id="resultsArea">
+    <div class="empty">
+      <div class="empty-icon">◆</div>
+      <div class="empty-title">Tu análisis aparecerá aquí</div>
+      <p style="font-size:0.82rem;color:var(--muted)">Ingresá una keyword arriba y hacé clic en Analizar</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="how" id="how">
+  <div class="section-label" style="color:var(--gold)">Proceso</div>
+  <div class="section-title">Tan simple como 1, 2, 3</div>
+  <p>Sin configuración, sin curva de aprendizaje</p>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <h3>Ingresá tu keyword</h3>
+      <p>Escribí la keyword semilla de tu nicho o industria y seleccioná tu mercado objetivo.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <h3>La IA analiza todo</h3>
+      <p>Nuestro motor de inteligencia artificial procesa la keyword y genera un análisis SEO completo en segundos.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <h3>Aplicá la estrategia</h3>
+      <p>Usá los insights para crear contenido que posicione, elegir las keywords correctas y superar a tu competencia.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Rank<span>Mind</span></div>
+  <p>Herramienta de Keyword Research impulsada por Inteligencia Artificial</p>
+  <p style="font-size:0.72rem;color:var(--muted)">© 2026 RankMind</p>
+</footer>
+
+<script>
+const API = '/api/research';
+
+function quickSearch(kw) {
+  document.getElementById('kwInput').value = kw;
+  document.getElementById('tool').scrollIntoView({behavior:'smooth'});
+  setTimeout(runResearch, 400);
+}
+
+function getPillDiff(s) { return s<=30?'pill-low':s<=60?'pill-med':'pill-high'; }
+function getLabelDiff(s) { return s<=30?'Baja':s<=60?'Media':'Alta'; }
+function getPillIntent(i) { const m={informacional:'pill-info',transaccional:'pill-trans',comercial:'pill-com',navegacional:'pill-nav'}; return m[(i||'').toLowerCase()]||'pill-info'; }
+function getIconIntent(i) { const m={informacional:'📖',transaccional:'🛒',comercial:'💡',navegacional:'🧭'}; return m[(i||'').toLowerCase()]||'🔍'; }
+function getDiffColor(s) { return s<=30?'#4a7c6f':s<=60?'#c9a84c':'#c4541a'; }
+
+function extractPartial(str, keyword) {
+  const safe = {main_keyword:{keyword,difficulty:40,potential:6,intent:'informacional',volume:'N/D',best_content_type:'Blog post'},semantic_analysis:'Análisis parcialmente disponible.',lsi_terms:[],keywords:[],questions:[],content_ideas:[],serp_analysis:'No disponible.',competitors:[]};
+  try {
+    const kwM = str.match(/"keywords"\s*:\s*\[([\s\S]*?)\]/);
+    if(kwM){const items=kwM[1].match(/\{[^}]+\}/g)||[];safe.keywords=items.map(i=>{try{return JSON.parse(i);}catch(e){return null;}}).filter(Boolean);}
+    const qM = str.match(/"questions"\s*:\s*\[([\s\S]*?)\]/);
+    if(qM) safe.questions=(qM[1].match(/"([^"]+)"/g)||[]).map(s=>s.slice(1,-1));
+    const lM = str.match(/"lsi_terms"\s*:\s*\[([\s\S]*?)\]/);
+    if(lM) safe.lsi_terms=(lM[1].match(/"([^"]+)"/g)||[]).map(s=>s.slice(1,-1));
+    const cM = str.match(/"content_ideas"\s*:\s*\[([\s\S]*?)\]/);
+    if(cM) safe.content_ideas=(cM[1].match(/"([^"]+)"/g)||[]).map(s=>s.slice(1,-1));
+  } catch(e){}
+  return safe;
+}
+
+function showLoading() {
+  document.getElementById('resultsArea').innerHTML = `
+    <div class="results-grid">
+      ${[1,2,3,4].map(()=>`
+        <div class="card">
+          <div class="skel" style="width:40%;height:10px;margin-bottom:1rem"></div>
+          <div class="skel" style="width:70%;height:16px;margin-bottom:0.6rem"></div>
+          <div class="skel" style="width:90%;height:12px;margin-bottom:0.4rem"></div>
+          <div class="skel" style="width:60%;height:12px"></div>
+        </div>`).join('')}
+    </div>`;
+}
+
+function renderResults(data, keyword) {
+  const kwRows = (data.keywords||[]).slice(0,15).map(kw=>`
+    <div class="kw-row" onclick="quickSearch('${(kw.keyword||'').replace(/'/g,"\\'")}')">
+      <span class="kw-name">${kw.keyword}</span>
+      <span class="pill ${getPillDiff(kw.difficulty)}">${getLabelDiff(kw.difficulty)}</span>
+      <span class="pill ${getPillIntent(kw.intent)}">${getIconIntent(kw.intent)} ${kw.intent||'Info'}</span>
+      <span class="kw-vol">${kw.volume||''}</span>
+    </div>`).join('');
+
+  const qRows = (data.questions||[]).slice(0,6).map(q=>`
+    <div class="q-row"><span class="q-mark">?</span><span>${q}</span></div>`).join('');
+
+  const ideaRows = (data.content_ideas||[]).slice(0,5).map((c,i)=>`
+    <div class="idea-row"><span class="idea-num">${String(i+1).padStart(2,'0')}</span><span>${c}</span></div>`).join('');
+
+  const compRows = (data.competitors||[]).slice(0,3).map(c=>`
+    <div style="display:flex;gap:0.8rem;padding:0.5rem 0;border-bottom:1px solid var(--border);font-size:0.82rem">
+      <span style="color:var(--gold);font-weight:700">→</span>
+      <span style="flex:1;font-weight:500">${c.type||''}</span>
+      <span style="color:var(--muted)">${c.description||''}</span>
+    </div>`).join('');
+
+  const diff = data.main_keyword?.difficulty||0;
+  const pot = data.main_keyword?.potential||0;
+
+  document.getElementById('resultsArea').innerHTML = `
+    <div class="results-grid">
+
+      <div class="card">
+        <div class="card-accent"></div>
+        <div class="card-label">Keyword principal</div>
+        <div class="metric-large">${keyword}</div>
+        <div class="metric-small" style="margin-bottom:1.5rem">Keyword semilla analizada</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.2rem">
+          <div>
+            <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:0.3rem">Dificultad</div>
+            <div style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;color:${getDiffColor(diff)}">${diff}<span style="font-size:0.9rem">/100</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width:${diff}%;background:${getDiffColor(diff)}"></div></div>
+          </div>
+          <div>
+            <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:0.3rem">Potencial</div>
+            <div style="font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;color:var(--sage)">${pot}<span style="font-size:0.9rem">/10</span></div>
+            <div class="bar-bg"><div class="bar-fill" style="width:${pot*10}%;background:var(--sage)"></div></div>
+          </div>
+        </div>
+        <hr class="divider">
+        <div style="display:flex;flex-direction:column;gap:0.4rem;font-size:0.8rem">
+          <div style="display:flex;justify-content:space-between"><span style="color:var(--muted)">Intención</span><span style="font-weight:500">${data.main_keyword?.intent||'–'}</span></div>
+          <div style="display:flex;justify-content:space-between"><span style="color:var(--muted)">Volumen est.</span><span style="font-weight:500">${data.main_keyword?.volume||'–'} búsq./mes</span></div>
+          <div style="display:flex;justify-content:space-between"><span style="color:var(--muted)">Formato ideal</span><span style="font-weight:500">${data.main_keyword?.best_content_type||'–'}</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-accent"></div>
+        <div class="card-label">Análisis semántico</div>
+        <p class="prose">${data.semantic_analysis||'Sin análisis disponible.'}</p>
+        <hr class="divider">
+        <div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:0.6rem">Términos LSI</div>
+        <div class="tag-cloud">${(data.lsi_terms||[]).map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+      </div>
+
+      <div class="card col-full">
+        <div class="card-accent"></div>
+        <div class="card-label">Keywords relacionadas · ${(data.keywords||[]).length} resultados</div>
+        <div class="tabs">
+          <button class="tab active" onclick="switchTab('all',this)">Todas</button>
+          <button class="tab" onclick="switchTab('low',this)">Dificultad baja</button>
+          <button class="tab" onclick="switchTab('info',this)">Informacionales</button>
+          <button class="tab" onclick="switchTab('trans',this)">Transaccionales</button>
+          <button class="tab" onclick="switchTab('com',this)">Comerciales</button>
+        </div>
+        <div class="kw-list" id="kwList">${kwRows}</div>
+      </div>
+
+      <div class="card">
+        <div class="card-accent"></div>
+        <div class="card-label">Preguntas de usuarios</div>
+        <div class="q-list">${qRows}</div>
+      </div>
+
+      <div class="card">
+        <div class="card-accent"></div>
+        <div class="card-label">Ideas de contenido</div>
+        <div>${ideaRows}</div>
+      </div>
+
+      <div class="card col-full">
+        <div class="card-accent"></div>
+        <div class="card-label">Análisis SERP & Estrategia</div>
+        <p class="prose" style="margin-bottom:1rem">${data.serp_analysis||''}</p>
+        ${compRows?`<hr class="divider"><div style="font-size:0.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:0.5rem">Tipos de competidores</div>${compRows}`:''}
+      </div>
+
+    </div>`;
+
+  window._kwData = data.keywords||[];
+}
+
+function switchTab(type, el) {
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  const kws = window._kwData||[];
+  let f = kws;
+  if(type==='low') f=kws.filter(k=>k.difficulty<=30);
+  if(type==='info') f=kws.filter(k=>(k.intent||'').toLowerCase()==='informacional');
+  if(type==='trans') f=kws.filter(k=>(k.intent||'').toLowerCase()==='transaccional');
+  if(type==='com') f=kws.filter(k=>(k.intent||'').toLowerCase()==='comercial');
+  document.getElementById('kwList').innerHTML = f.slice(0,15).map(kw=>`
+    <div class="kw-row" onclick="quickSearch('${(kw.keyword||'').replace(/'/g,"\\'")}')">
+      <span class="kw-name">${kw.keyword}</span>
+      <span class="pill ${getPillDiff(kw.difficulty)}">${getLabelDiff(kw.difficulty)}</span>
+      <span class="pill ${getPillIntent(kw.intent)}">${getIconIntent(kw.intent)} ${kw.intent||'Info'}</span>
+      <span class="kw-vol">${kw.volume||''}</span>
+    </div>`).join('')||'<div style="color:var(--muted);font-size:0.82rem;padding:1rem">Sin resultados para este filtro.</div>';
+}
+
+async function runResearch() {
+  const keyword = document.getElementById('kwInput').value.trim();
+  if (!keyword) return;
+  const lang = document.getElementById('langSelect').value;
+  const region = document.getElementById('regionSelect').value;
+  const btn = document.getElementById('searchBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span>Analizando...';
+  showLoading();
+
+  try {
+    const res = await fetch(API, {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({keyword, lang, region})
+    });
+    const data = await res.json();
+    if (data.error) throw new Error(data.error);
+    let parsed = data.raw ? extractPartial(data.raw, keyword) : data;
+    renderResults(parsed, keyword);
+  } catch(err) {
+    document.getElementById('resultsArea').innerHTML = `
+      <div class="card" style="border-color:rgba(196,84,26,0.3)">
+        <div style="color:var(--rust);font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;margin-bottom:0.5rem">Error al procesar</div>
+        <p class="prose">No se pudo conectar con el servidor. Verificá que la API key esté configurada correctamente en Netlify.</p>
+        <div style="font-size:0.72rem;color:var(--muted);margin-top:0.5rem;font-family:monospace">${err.message}</div>
+      </div>`;
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = 'Analizar';
+  }
+}
+
+document.getElementById('kwInput').addEventListener('keydown', e => { if(e.key==='Enter') runResearch(); });
+</script>
+</body>
+</html>
